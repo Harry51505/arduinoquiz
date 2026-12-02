@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IoT & Arduino Exam Reviewer - 50 Questions</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <!-- Tailwind Config -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            darkBg: '#0d1117',
+            cardBg: '#161b22',
+            borderBg: '#30363d',
+            accentBlue: '#58a6ff',
+            accentGreen: '#238636',
+            accentGreenHover: '#2ea043'
+          },
+          fontFamily: {
+            sans: ['Inter', 'Segoe UI', 'sans-serif'],
+            mono: ['Fira Code', 'Consolas', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap');
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0d1117;
+      color: #c9d1d9;
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(88, 166, 255, 0.05) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(35, 134, 54, 0.05) 0px, transparent 50%);
+      background-attachment: fixed;
+    }
+
+    .glass-card {
+      background: rgba(22, 27, 34, 0.95);
+      backdrop-filter: blur(12px);
+      border: 1px solid #30363d;
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0d1117;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #30363d;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #58a6ff;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between text-slate-200 antialiased selection:bg-blue-500 selection:text-white">
+
+  <!-- TOP HEADER / NAVBAR -->
+  <header class="w-full border-b border-slate-800 bg-slate-900/80 backdrop-blur-md sticky top-0 z-50">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center space-x-3 cursor-pointer" onclick="goToScreen('welcome')">
+        <div class="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center text-white font-bold shadow-md shadow-blue-500/20">
+          <i data-lucide="cpu" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h1 class="text-base font-bold text-white tracking-wide">
+            IoT & Arduino Reviewer
+          </h1>
+          <p class="text-xs text-slate-400 font-medium">50-Item Exam Challenge</p>
+        </div>
+      </div>
+
+      <div class="flex items-center space-x-2">
+        <button id="navLeaderboardBtn" onclick="openLeaderboardModal()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-blue-400 border border-slate-700 transition flex items-center space-x-1.5">
+          <i data-lucide="trophy" class="w-4 h-4 text-amber-400"></i>
+          <span class="hidden sm:inline">Leaderboard</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="flex-grow flex items-center justify-center p-3 sm:p-6">
+    <div class="w-full max-w-3xl">
+
+      <!-- ================= 1. WELCOME SCREEN ================= -->
+      <section id="welcomeScreen" class="glass-card rounded-2xl p-6 sm:p-10 transition-all duration-300">
+        <div class="text-center space-y-3">
+          <div class="inline-flex items-center justify-center p-3 bg-blue-500/10 rounded-2xl text-blue-400 border border-blue-500/20 mb-1">
+            <i data-lucide="book-open-check" class="w-8 h-8"></i>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            Complete IoT & Arduino Reviewer
+          </h2>
+          <p class="text-slate-300 text-sm max-w-xl mx-auto leading-relaxed">
+            Test your knowledge across 50 comprehensive questions covering IoT evolution, 3-layer architecture, wireless standards (CHIP, UWB, 5G), Arduino Uno hardware, and C++ code.
+          </p>
+        </div>
+
+        <div class="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+          <div class="bg-slate-900/60 p-3 rounded-xl border border-slate-800">
+            <div class="text-blue-400 text-lg font-bold">50</div>
+            <div class="text-slate-400 text-xs">Total Questions</div>
+          </div>
+          <div class="bg-slate-900/60 p-3 rounded-xl border border-slate-800">
+            <div class="text-emerald-400 text-lg font-bold">40 MCQ</div>
+            <div class="text-slate-400 text-xs">Section I</div>
+          </div>
+          <div class="bg-slate-900/60 p-3 rounded-xl border border-slate-800">
+            <div class="text-purple-400 text-lg font-bold">10 Ident.</div>
+            <div class="text-slate-400 text-xs">Section II</div>
+          </div>
+          <div class="bg-slate-900/60 p-3 rounded-xl border border-slate-800">
+            <div class="text-amber-400 text-lg font-bold">Self-Paced</div>
+            <div class="text-slate-400 text-xs">No Timer</div>
+          </div>
+        </div>
+
+        <form id="startForm" onsubmit="handleStartQuiz(event)" class="mt-8 space-y-4 max-w-md mx-auto">
+          <div>
+            <label for="playerName" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+              Enter Your Name:
+            </label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+                <i data-lucide="user" class="w-4 h-4"></i>
+              </span>
+              <input 
+                type="text" 
+                id="playerName" 
+                required 
+                maxlength="25"
+                placeholder="e.g. Alex Maker" 
+                class="w-full pl-10 pr-4 py-3 bg-slate-900 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 transition text-sm font-medium"
+              >
+            </div>
+          </div>
+
+          <button 
+            type="submit" 
+            class="w-full py-3.5 px-6 rounded-xl font-bold text-white bg-blue-600 hover:bg-blue-500 shadow-lg shadow-blue-500/20 transition flex items-center justify-center space-x-2 text-base"
+          >
+            <span>Start 50-Item Exam</span>
+            <i data-lucide="play" class="w-5 h-5 fill-current"></i>
+          </button>
+        </form>
+      </section>
+
+      <!-- ================= 2. QUIZ ENGINE SCREEN ================= -->
+      <section id="quizScreen" class="hidden glass-card rounded-2xl p-5 sm:p-8 transition-all duration-300">
+        <!-- Section & Jump Menu Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <span class="px-2.5 py-1 rounded-md bg-blue-500/10 text-blue-400 font-semibold text-xs border border-blue-500/20" id="sectionBadge">
+              Section I: Multiple Choice
+            </span>
+            <span class="text-xs font-semibold text-slate-400 ml-2" id="questionCounter">
+              Q 1 of 50
+            </span>
+          </div>
+
+          <!-- Quick Jump Shortcuts -->
+          <div class="flex items-center space-x-1.5 overflow-x-auto text-xs text-slate-400 py-1">
+            <span class="font-semibold text-slate-500 text-[11px]">Jump:</span>
+            <button onclick="jumpToQuestion(0)" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300">Q1</button>
+            <button onclick="jumpToQuestion(10)" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300">Q11</button>
+            <button onclick="jumpToQuestion(20)" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300">Q21</button>
+            <button onclick="jumpToQuestion(30)" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300">Q31</button>
+            <button onclick="jumpToQuestion(40)" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-purple-400 font-semibold">Q41 (Ident)</button>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full bg-slate-900 rounded-full h-2 mb-6 overflow-hidden border border-slate-800">
+          <div id="progressBar" class="bg-blue-500 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+
+        <!-- Question Text -->
+        <div class="mb-6">
+          <div class="text-xs font-medium text-slate-400 mb-1" id="categoryText">Category</div>
+          <h3 id="questionText" class="text-lg sm:text-xl font-bold text-white leading-snug">
+            Question text goes here?
+          </h3>
+        </div>
+
+        <!-- Multiple Choice Options Container -->
+        <div id="mcqContainer" class="space-y-3 mb-6">
+          <!-- Dynamic options loaded here -->
+        </div>
+
+        <!-- Identification Input Container -->
+        <div id="identContainer" class="hidden mb-6 space-y-4">
+          <div>
+            <label for="identInput" class="block text-xs font-semibold text-purple-400 uppercase tracking-wider mb-2">
+              Type your exact answer:
+            </label>
+            <input 
+              type="text" 
+              id="identInput" 
+              placeholder="Type answer here..." 
+              autocomplete="off"
+              class="w-full px-4 py-3 bg-slate-900 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500 text-sm font-medium"
+              onkeydown="if(event.key === 'Enter') submitIdentificationAnswer()"
+            >
+          </div>
+          <button 
+            id="identSubmitBtn"
+            onclick="submitIdentificationAnswer()" 
+            class="px-5 py-2.5 rounded-xl font-bold text-xs bg-purple-600 hover:bg-purple-500 text-white transition flex items-center space-x-1.5"
+          >
+            <span>Submit Answer</span>
+            <i data-lucide="check" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Explanation Alert (Initially Hidden) -->
+        <div id="explanationBox" class="hidden p-4 rounded-xl border text-sm leading-relaxed mb-6 transition-all duration-200">
+          <div class="flex items-start space-x-2.5">
+            <i id="explanationIcon" data-lucide="info" class="w-5 h-5 shrink-0 mt-0.5"></i>
+            <div>
+              <div id="explanationTitle" class="font-bold mb-1"></div>
+              <div id="explanationText" class="text-slate-300"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Footer Navigation -->
+        <div class="flex items-center justify-between border-t border-slate-800/80 pt-4">
+          <button 
+            id="prevBtn" 
+            onclick="handlePrevQuestion()" 
+            class="px-4 py-2 rounded-xl font-semibold text-xs text-slate-400 bg-slate-800 hover:bg-slate-700 transition flex items-center space-x-1.5"
+          >
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            <span>Previous</span>
+          </button>
+
+          <button 
+            id="nextBtn" 
+            onclick="handleNextQuestion()" 
+            disabled 
+            class="px-6 py-2.5 rounded-xl font-bold text-sm text-slate-400 bg-slate-800 opacity-50 cursor-not-allowed transition flex items-center space-x-2"
+          >
+            <span id="nextBtnText">Next Question</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- ================= 3. RESULTS SCREEN ================= -->
+      <section id="resultScreen" class="hidden glass-card rounded-2xl p-6 sm:p-10 text-center transition-all duration-300">
+        <div class="inline-flex items-center justify-center p-4 bg-emerald-500/10 rounded-full text-emerald-400 border border-emerald-500/20 mb-4">
+          <i data-lucide="award" class="w-10 h-10"></i>
+        </div>
+
+        <h2 class="text-3xl font-extrabold text-white mb-1" id="resultTitle">Exam Completed!</h2>
+        <p class="text-slate-400 text-sm mb-6">Here is your full performance breakdown for the 50-item exam.</p>
+
+        <!-- Score Breakdown Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8 max-w-xl mx-auto">
+          <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800">
+            <div class="text-slate-400 text-xs font-medium uppercase mb-1">Total Score</div>
+            <div class="text-3xl font-black text-blue-400" id="finalScoreText">0 / 50</div>
+            <div class="text-xs font-bold text-emerald-400 mt-1" id="finalPercentage">0%</div>
+          </div>
+          <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800">
+            <div class="text-slate-400 text-xs font-medium uppercase mb-1">Section I (MCQ)</div>
+            <div class="text-2xl font-black text-slate-200" id="mcqScoreText">0 / 40</div>
+            <div class="text-[11px] text-slate-400 mt-1">Multiple Choice</div>
+          </div>
+          <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800">
+            <div class="text-slate-400 text-xs font-medium uppercase mb-1">Section II (Ident)</div>
+            <div class="text-2xl font-black text-purple-400" id="identScoreText">0 / 10</div>
+            <div class="text-[11px] text-slate-400 mt-1">Identification</div>
+          </div>
+        </div>
+
+        <!-- Leaderboard Status Message -->
+        <div id="submissionStatus" class="mb-6 p-3 rounded-xl bg-slate-900/40 border border-slate-800 text-xs text-slate-400 flex items-center justify-center space-x-2">
+          <i data-lucide="loader" class="w-4 h-4 animate-spin text-blue-400" id="submitSpinner"></i>
+          <span id="submitMsg">Syncing score to live leaderboard...</span>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <button 
+            onclick="openReviewModal()" 
+            class="w-full sm:w-auto px-5 py-3 rounded-xl font-bold text-sm bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center justify-center space-x-2"
+          >
+            <i data-lucide="file-search" class="w-4 h-4 text-blue-400"></i>
+            <span>Review All 50 Answers</span>
+          </button>
+          <button 
+            onclick="openLeaderboardModal()" 
+            class="w-full sm:w-auto px-5 py-3 rounded-xl font-bold text-sm bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center justify-center space-x-2"
+          >
+            <i data-lucide="trophy" class="w-4 h-4 text-amber-400"></i>
+            <span>View Leaderboard</span>
+          </button>
+          <button 
+            onclick="restartQuiz()" 
+            class="w-full sm:w-auto px-6 py-3 rounded-xl font-bold text-sm text-white bg-blue-600 hover:bg-blue-500 transition flex items-center justify-center space-x-2"
+          >
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+            <span>Restart Exam</span>
+          </button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="py-4 text-center text-xs text-slate-500 border-t border-slate-800/60">
+    <p>IoT & Arduino Fundamentals Exam Reviewer • 50-Item Self-Paced Reviewer</p>
+  </footer>
+
+  <!-- ================= MODAL 1: ANSWER REVIEW ================= -->
+  <div id="reviewModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="glass-card max-w-3xl w-full max-h-[85vh] rounded-2xl flex flex-col overflow-hidden border border-slate-700">
+      <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between">
+        <div class="flex items-center space-x-2">
+          <i data-lucide="file-check-2" class="w-5 h-5 text-blue-400"></i>
+          <h3 class="font-bold text-white text-base">Full 50-Item Review</h3>
+        </div>
+        <button onclick="closeReviewModal()" class="text-slate-400 hover:text-white transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div id="reviewList" class="p-6 overflow-y-auto space-y-6 flex-grow">
+        <!-- Review items injected dynamically -->
+      </div>
+
+      <div class="px-6 py-3.5 border-t border-slate-800 bg-slate-900/50 flex justify-end">
+        <button onclick="closeReviewModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-white">
+          Close Review
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 2: LEADERBOARD ================= -->
+  <div id="leaderboardModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="glass-card max-w-xl w-full max-h-[85vh] rounded-2xl flex flex-col overflow-hidden border border-slate-700">
+      <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between">
+        <div class="flex items-center space-x-2">
+          <i data-lucide="trophy" class="w-5 h-5 text-amber-400"></i>
+          <h3 class="font-bold text-white text-base">Global Leaderboard</h3>
+        </div>
+        <button onclick="closeLeaderboardModal()" class="text-slate-400 hover:text-white transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto flex-grow">
+        <table class="w-full text-left text-sm text-slate-300">
+          <thead class="text-xs uppercase bg-slate-900 text-slate-400 border-b border-slate-800">
+            <tr>
+              <th class="py-3 px-3">#</th>
+              <th class="py-3 px-3">Player</th>
+              <th class="py-3 px-3 text-right">Score</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboardBody">
+            <tr>
+              <td colspan="3" class="text-center py-6 text-slate-500">Loading scores...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="px-6 py-3.5 border-t border-slate-800 bg-slate-900/50 flex justify-end">
+        <button onclick="closeLeaderboardModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-white">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FIREBASE INTEGRATION SCRIPT -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, addDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'iot-arduino-50-quiz';
+    const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {
+      apiKey: "demo-key",
+      authDomain: "demo.firebaseapp.com",
+      projectId: "demo-project",
+      storageBucket: "demo.appspot.com",
+      messagingSenderId: "123456",
+      appId: "1:123456:web:123456"
+    };
+
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+
+    try {
+      const app = initializeApp(firebaseConfig);
+      db = getFirestore(app);
+      auth = getAuth(app);
+
+      if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+        signInWithCustomToken(auth, __initial_auth_token)
+          .then(res => { currentUser = res.user; listenToLeaderboard(); })
+          .catch(() => signInAnonymously(auth).then(res => { currentUser = res.user; listenToLeaderboard(); }));
+      } else {
+        signInAnonymously(auth)
+          .then(res => { currentUser = res.user; listenToLeaderboard(); })
+          .catch(err => console.log("Firebase Auth optional mode active:", err));
+      }
+    } catch(e) {
+      console.warn("Firestore not configured, operating in memory-only mode.", e);
+    }
+
+    function getLeaderboardRef() {
+      if (!db) return null;
+      return collection(db, 'artifacts', appId, 'public', 'data', 'leaderboard');
+    }
+
+    window.saveScoreToCloud = async function(name, score, totalQuestions) {
+      const statusMsg = document.getElementById('submitMsg');
+      const spinner = document.getElementById('submitSpinner');
+      
+      if (!db || !currentUser) {
+        if (statusMsg) statusMsg.textContent = "Score saved locally for this session!";
+        if (spinner) spinner.classList.add('hidden');
+        return;
+      }
+
+      try {
+        const colRef = getLeaderboardRef();
+        await addDoc(colRef, {
+          name: name || 'Anonymous Maker',
+          score: Number(score),
+          totalQuestions: Number(totalQuestions),
+          userId: currentUser.uid,
+          createdAt: serverTimestamp()
+        });
+        if (statusMsg) statusMsg.textContent = "Score successfully posted to Live Leaderboard!";
+        if (spinner) spinner.classList.add('hidden');
+      } catch (err) {
+        console.error("Error saving score:", err);
+        if (statusMsg) statusMsg.textContent = "Saved score locally.";
+        if (spinner) spinner.classList.add('hidden');
+      }
+    };
+
+    function listenToLeaderboard() {
+      const colRef = getLeaderboardRef();
+      if (!colRef) return;
+
+      onSnapshot(colRef, (snapshot) => {
+        const scores = [];
+        snapshot.forEach(doc => {
+          scores.push({ id: doc.id, ...doc.data() });
+        });
+
+        scores.sort((a, b) => b.score - a.score);
+        renderLeaderboardUI(scores);
+      }, (err) => {
+        console.warn("Leaderboard snapshot error:", err);
+      });
+    }
+
+    function renderLeaderboardUI(scores) {
+      const tbody = document.getElementById('leaderboardBody');
+      if (!tbody) return;
+
+      if (scores.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="3" class="text-center py-6 text-slate-500">No scores posted yet. Be the first!</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = scores.slice(0, 15).map((item, index) => {
+        let medal = `#${index + 1}`;
+        if (index === 0) medal = `🥇`;
+        else if (index === 1) medal = `🥈`;
+        else if (index === 2) medal = `🥉`;
+
+        return `
+          <tr class="border-b border-slate-800 hover:bg-slate-800/30 transition">
+            <td class="py-3 px-3 font-bold text-slate-400">${medal}</td>
+            <td class="py-3 px-3 font-semibold text-white">${escapeHtml(item.name || 'Anonymous')}</td>
+            <td class="py-3 px-3 text-right font-bold text-blue-400">${item.score}/${item.totalQuestions || 50}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, function(m) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[m];
+      });
+    }
+  </script>
+
+  <!-- QUIZ DATA & LOGIC ENGINE -->
+  <script>
+    // 50 EXACT QUESTIONS (40 MCQ + 10 Identification)
+    const questionsDatabase = [
+      // --- SECTION I: MULTIPLE CHOICE (Q1 - Q40) ---
+      {
+        id: 1, type: "mcq", category: "Lesson 1: What is IoT?",
+        question: "Who or what connects physical objects to the Internet in an IoT ecosystem?",
+        options: [
+          "Manual operators typing commands continuously",
+          "Smart objects with minimal or no human intervention",
+          "Web publishing engines and servers",
+          "Wired mainframe central switches"
+        ],
+        correct: 1,
+        explanation: "IoT consists of smart objects that connect to the Internet and communicate with each other with minimal or no human intervention."
+      },
+      {
+        id: 2, type: "mcq", category: "Lesson 1: What is IoT?",
+        question: "Which stage in the evolution of the Internet introduced the World Wide Web, making information widely accessible?",
+        options: [
+          "Wired Internet",
+          "Web Publishing",
+          "Wireless Mobility",
+          "Connected Things"
+        ],
+        correct: 1,
+        explanation: "Internet Evolution: 1) Wired Internet → 2) Web Publishing (World Wide Web) → 3) Wireless Mobility → 4) Connected Things."
+      },
+      {
+        id: 3, type: "mcq", category: "Lesson 1: What is IoT?",
+        question: "Which statement accurately describes the relationship between IoT and the traditional Internet?",
+        options: [
+          "IoT completely replaced the traditional Internet.",
+          "IoT operates strictly on offline local area networks.",
+          "IoT expanded what can be connected to the Internet.",
+          "IoT eliminated the need for network gateways."
+        ],
+        correct: 2,
+        explanation: "Key point from Lesson 1: IoT did not replace the Internet; it expanded what can be connected (from people to objects)."
+      },
+      {
+        id: 4, type: "mcq", category: "Lesson 1: What is IoT?",
+        question: "In the 3-layer IoT architecture, which layer includes sensors, actuators, edge compute, and connectivity?",
+        options: [
+          "End-User Layer",
+          "Platform Layer",
+          "Sense & Connect Layer",
+          "Application Gateway Layer"
+        ],
+        correct: 2,
+        explanation: "The 'Sense & Connect Layer' handles edge compute, connectivity, sensors, and actuators to sense physical data."
+      },
+      {
+        id: 5, type: "mcq", category: "Lesson 1: What is IoT?",
+        question: "Which IoT layer is responsible for cloud storage, processing, analytics, and security?",
+        options: [
+          "Sense & Connect Layer",
+          "Platform Layer",
+          "End-User Layer",
+          "Physical Layer"
+        ],
+        correct: 1,
+        explanation: "The 'Platform Layer' (Cloud) manages storage, analytics, processing, and security."
+      },
+      {
+        id: 6, type: "mcq", category: "Lesson 1: What is IoT?",
+        question: "What is the primary role of an IoT gateway?",
+        options: [
+          "To render mobile user interfaces",
+          "To connect devices to a local network or the Internet",
+          "To provide external 9V power to breadboards",
+          "To compile C++ code sketches"
+        ],
+        correct: 1,
+        explanation: "A Gateway connects smart objects/sensors to a local network or directly to the Internet."
+      },
+      {
+        id: 7, type: "mcq", category: "Lesson 1: What is IoT?",
+        question: "Which quality refers to an IoT platform's ability to act dynamically based on user input or operating conditions?",
+        options: [
+          "Adaptable",
+          "Uniquely Identifiable",
+          "Self-Configurable",
+          "Network Integrated"
+        ],
+        correct: 0,
+        explanation: "Adaptable means the platform acts based on user input, sensed information, or operating conditions."
+      },
+      {
+        id: 8, type: "mcq", category: "Lesson 1: What is IoT?",
+        question: "What is the correct sequence of the four-step IoT data value loop?",
+        options: [
+          "Decide → Measure → Act → Monitor",
+          "Measure → Monitor → Decide → Act",
+          "Act → Decide → Monitor → Measure",
+          "Monitor → Act → Measure → Decide"
+        ],
+        correct: 1,
+        explanation: "IoT Value Loop: Measure (Sensors collect data) → Monitor (Track remotely) → Decide (Platform analyzes) → Act (Applications trigger instructions)."
+      },
+      {
+        id: 9, type: "mcq", category: "Lesson 1: What is IoT?",
+        question: "Which platform quality ensures every single device can be queried, monitored, and controlled remotely?",
+        options: [
+          "Self-configurable",
+          "Uniquely identifiable",
+          "Adaptable",
+          "Decision-making"
+        ],
+        correct: 1,
+        explanation: "'Uniquely identifiable' means each device has an address so it can be queried, monitored, and controlled remotely."
+      },
+      {
+        id: 10, type: "mcq", category: "Lesson 1: What is IoT?",
+        question: "Which application domain utilizes IoT for precision farming and remote health monitoring?",
+        options: [
+          "Automotive",
+          "Home Electronics",
+          "Agriculture and Healthcare",
+          "Military Biometrics"
+        ],
+        correct: 2,
+        explanation: "Agriculture and Healthcare leverage IoT for precision farming, crop monitoring, and remote patient monitoring."
+      },
+      {
+        id: 11, type: "mcq", category: "Lesson 2: Wireless Standards",
+        question: "What is the maximum typical operating range for Short Range wireless technologies like Bluetooth and BLE?",
+        options: [
+          "Less than 10 meters (30 feet)",
+          "Less than 100 meters (300 feet)",
+          "1 to 5 kilometers",
+          "Outdoor wide area"
+        ],
+        correct: 0,
+        explanation: "Short Range standards (e.g. Bluetooth, BLE, ANT+) operate at under 10 meters (30 feet)."
+      },
+      {
+        id: 12, type: "mcq", category: "Lesson 2: Wireless Standards",
+        question: "Which wireless protocol category includes 5G, LTE, NB-IoT, and LoRa for outdoor deployments?",
+        options: [
+          "Short Range (<10m)",
+          "Local Area (<100m)",
+          "Wide Area (Outdoor Km/Miles)",
+          "Personal Body Area"
+        ],
+        correct: 2,
+        explanation: "Wide Area networks cover outdoor distances (Km/Miles) used for smart cities, logistics, and agriculture."
+      },
+      {
+        id: 13, type: "mcq", category: "Lesson 2: Wireless Standards",
+        question: "What main challenge arises from having dozens of different wireless IoT standards in the market?",
+        options: [
+          "It lowers device manufacturing costs.",
+          "It creates consumer confusion and fragmented ecosystems.",
+          "It completely prevents devices from connecting to Wi-Fi.",
+          "It limits battery lifespan to less than 1 hour."
+        ],
+        correct: 1,
+        explanation: "The highly fragmented standards ecosystem makes choosing and configuring IoT devices confusing for consumers."
+      },
+      {
+        id: 14, type: "mcq", category: "Lesson 2: Wireless Standards",
+        question: "What does 'interoperability' mean in the context of IoT?",
+        options: [
+          "Products from different brands work together seamlessly with minimal setup.",
+          "All devices must be purchased from the exact same manufacturer.",
+          "Devices can only communicate when connected with wires.",
+          "Devices must operate on a closed proprietary hub."
+        ],
+        correct: 0,
+        explanation: "Interoperability means products work together across different brands and hubs now and in the future."
+      },
+      {
+        id: 15, type: "mcq", category: "Lesson 2: Wireless Standards",
+        question: "What is the primary goal of the Connected Home over IP (CHIP) protocol initiative?",
+        options: [
+          "To replace Wi-Fi with cellular towers",
+          "To build an open-source standard reducing smart home fragmentation",
+          "To enforce proprietary hub licensing",
+          "To eliminate wireless connections in homes"
+        ],
+        correct: 1,
+        explanation: "CHIP (Connected Home over IP) aims to reduce fragmentation and support plug-and-play smart home devices."
+      },
+      {
+        id: 16, type: "mcq", category: "Lesson 2: Wireless Standards",
+        question: "Which wireless protocols does CHIP bring closer together under a unified application layer?",
+        options: [
+          "Ethernet, 3G, 4G, and 5G",
+          "Wi-Fi, Zigbee, Thread, and Bluetooth / BLE",
+          "LoRa, Sigfox, and Weightless",
+          "NFC, RFID, and Sub-GHz"
+        ],
+        correct: 1,
+        explanation: "CHIP converges open standards like Wi-Fi, Zigbee, Thread, and Bluetooth/BLE under one common communication layer."
+      },
+      {
+        id: 17, type: "mcq", category: "Lesson 2: Wireless Standards",
+        question: "Which proprietary short-range protocol is commonly used for personal fitness devices like step counters?",
+        options: [
+          "ANT+",
+          "Sigfox",
+          "NB-IoT",
+          "GPRS"
+        ],
+        correct: 0,
+        explanation: "ANT+ is a proprietary short-range standard commonly used in personal health and fitness appliances."
+      },
+      {
+        id: 18, type: "mcq", category: "Lesson 2: Wireless Standards",
+        question: "Local Area Networks (LAN) in IoT typically cover distances of up to how many meters?",
+        options: [
+          "10 meters (30 feet)",
+          "100 meters (300 feet)",
+          "1,000 meters",
+          "10 kilometers"
+        ],
+        correct: 1,
+        explanation: "Local Area networks (Wi-Fi, Zigbee, Thread) cover up to 100 meters (300 feet)."
+      },
+      {
+        id: 19, type: "mcq", category: "Lesson 3: Emerging Wireless",
+        question: "How does Ultra-Wideband (UWB) estimate location and distance accurately at low power?",
+        options: [
+          "By measuring signal Time-of-Flight (ToF)",
+          "By measuring optical light reflection",
+          "By calculating sound wave acoustics",
+          "By pinging GPS satellites continuously"
+        ],
+        correct: 0,
+        explanation: "UWB radio technology measures signal Time-of-Flight (ToF) to estimate distance and precise location."
+      },
+      {
+        id: 20, type: "mcq", category: "Lesson 3: Emerging Wireless",
+        question: "Which practical scenario illustrates UWB's precision location capability compared to Bluetooth?",
+        options: [
+          "Bluetooth finds keys in a city; UWB finds them in a room.",
+          "Bluetooth locates keys generally in a room; UWB pinpoints them under a couch cushion.",
+          "Bluetooth streams 4K video; UWB only sends low-speed text.",
+          "Bluetooth requires cellular towers; UWB requires satellite dish."
+        ],
+        correct: 1,
+        explanation: "Lesson 3 example: Bluetooth locates keys somewhere in a room, but UWB pinpoints them under a couch cushion."
+      },
+      {
+        id: 21, type: "mcq", category: "Lesson 3: Emerging Wireless",
+        question: "Which wireless standard is best suited for indoor, high-density local networks streaming video or high-data feeds?",
+        options: [
+          "5G Cellular",
+          "Wi-Fi 6 / 6E",
+          "LoRaWAN",
+          "Sigfox"
+        ],
+        correct: 1,
+        explanation: "Wi-Fi 6/6E handles indoor density, high data rates, low latency, and 6 GHz expansion."
+      },
+      {
+        id: 22, type: "mcq", category: "Lesson 3: Emerging Wireless",
+        question: "What are the two major IoT service categories provided by 5G cellular networks?",
+        options: [
+          "Personal Area and Body Area Networks",
+          "Massive Machine-Type Comms (mMTC) and Ultra-Reliable Low-Latency (URLLC)",
+          "Breadboard and Shield connectivity",
+          "Serial Monitor and Baud Rate management"
+        ],
+        correct: 1,
+        explanation: "5G IoT categories include massive machine-type communications (mMTC) and ultra-reliable low-latency applications (URLLC)."
+      },
+      {
+        id: 23, type: "mcq", category: "Lesson 3: Emerging Wireless",
+        question: "Which wireless option is optimal for low-power indoor mesh control of smart light bulbs and thermostats?",
+        options: [
+          "5G Outdoor Cellular",
+          "Zigbee / Thread / CHIP",
+          "UWB High Speed",
+          "Satellite GPRS"
+        ],
+        correct: 1,
+        explanation: "Low-power mesh control technologies like Zigbee, Thread, and CHIP are ideal for smart lighting and home sensors."
+      },
+      {
+        id: 24, type: "mcq", category: "Lesson 3: Emerging Wireless",
+        question: "Which connectivity standard is ideal for Industry 4.0 real-time asset tracking inside factories?",
+        options: [
+          "UWB (Ultra-Wideband)",
+          "GPRS",
+          "ANT+",
+          "Wi-Fi Direct"
+        ],
+        correct: 0,
+        explanation: "UWB is used in Industry 4.0 for micro-location, precise asset finding, and secure automated access."
+      },
+      {
+        id: 25, type: "mcq", category: "Lesson 3: Emerging Wireless",
+        question: "What frequency spectrum expansion was introduced in Wi-Fi 6E?",
+        options: [
+          "2.4 GHz band",
+          "5 GHz band",
+          "6 GHz band",
+          "60 GHz band"
+        ],
+        correct: 2,
+        explanation: "Wi-Fi 6E expands operational capacity into the newly allocated 6 GHz radio spectrum."
+      },
+      {
+        id: 26, type: "mcq", category: "Lesson 4: Arduino Fundamentals",
+        question: "Who introduced Arduino in 2005 in Italy to give non-engineers access to a low-cost prototyping tool?",
+        options: [
+          "Ada Lovelace",
+          "Massimo Banzi",
+          "James Gosling",
+          "Linus Torvalds"
+        ],
+        correct: 1,
+        explanation: "Arduino was introduced in 2005 in Italy by Massimo Banzi for makers and non-engineers."
+      },
+      {
+        id: 27, type: "mcq", category: "Lesson 4: Arduino Fundamentals",
+        question: "Under what licensing model is official Arduino hardware released?",
+        options: [
+          "Closed Source Commercial",
+          "Creative Commons License",
+          "Apache Proprietary",
+          "GNU Restrictive Software License"
+        ],
+        correct: 1,
+        explanation: "Because the board is open-source, it is released under a Creative Commons license allowing third-party production."
+      },
+      {
+        id: 28, type: "mcq", category: "Lesson 4: Arduino Fundamentals",
+        question: "Which microcontroller chip serves as the central processing unit ('brains') of the Arduino Uno?",
+        options: [
+          "ATmega328P",
+          "ESP8266",
+          "RP2040",
+          "ARM Cortex-M"
+        ],
+        correct: 0,
+        explanation: "The ATmega328P microcontroller is the core IC where programs are stored and executed on the Uno."
+      },
+      {
+        id: 29, type: "mcq", category: "Lesson 4: Arduino Fundamentals",
+        question: "What is the function of the AREF pin on an Arduino Uno board?",
+        options: [
+          "Restarts the microcontroller sketch",
+          "Sets an external reference voltage for analog inputs",
+          "Supplies 9V battery power",
+          "Controls Wi-Fi transmission"
+        ],
+        correct: 1,
+        explanation: "AREF stands for 'Analog Reference' and is used to set an external reference voltage for analog readings."
+      },
+      {
+        id: 30, type: "mcq", category: "Lesson 4: Arduino Fundamentals",
+        question: "What do the tilde (~) symbols next to digital pins 3, 5, 6, 9, 10, and 11 indicate?",
+        options: [
+          "High voltage 12V output",
+          "PWM capability to simulate analog output",
+          "Ground pin connections",
+          "Analog Input channels"
+        ],
+        correct: 1,
+        explanation: "Digital pins marked with (~) support Pulse Width Modulation (PWM) to simulate analog output."
+      },
+      {
+        id: 31, type: "mcq", category: "Lesson 4: Arduino Fundamentals",
+        question: "How many analog input pins are available on an Arduino Uno board?",
+        options: [
+          "4 (A0–A3)",
+          "6 (A0–A5)",
+          "8 (A0–A7)",
+          "14 (A0–A13)"
+        ],
+        correct: 1,
+        explanation: "The Arduino Uno features 6 Analog Input pins labeled A0 through A5."
+      },
+      {
+        id: 32, type: "mcq", category: "Lesson 4: Arduino Fundamentals",
+        question: "What digital states can digital pins 0–13 return or output?",
+        options: [
+          "0 to 1023 continuously",
+          "HIGH (5V/3.3V) or LOW (0V)",
+          "-128 to +127",
+          "Infinite analog values"
+        ],
+        correct: 1,
+        explanation: "Digital pins handle binary logic states: HIGH (1) or LOW (0)."
+      },
+      {
+        id: 33, type: "mcq", category: "Lesson 4: Arduino Fundamentals",
+        question: "When reading an analog sensor through pins A0–A5, the onboard ADC converts the signal to an integer range of:",
+        options: [
+          "0 to 255",
+          "0 to 1023",
+          "0 to 4095",
+          "0 to 65535"
+        ],
+        correct: 1,
+        explanation: "The Uno's 10-bit Analog-to-Digital Converter converts analog signals to an integer range from 0 to 1023."
+      },
+      {
+        id: 34, type: "mcq", category: "Lesson 4: Arduino Fundamentals",
+        question: "What are the three common methods used to power an Arduino Uno board?",
+        options: [
+          "Ethernet cable, HDMI port, or Solar cell",
+          "USB connection, DC barrel jack (9V AC), or 9V battery pack",
+          "AA batteries on AREF pin, Telephone wire, or VGA plug",
+          "AC 220V plug directly, audio jack, or Coin cell"
+        ],
+        correct: 1,
+        explanation: "Arduino Uno can be powered via USB cable, DC barrel jack (9V AC adapter), or 9V battery pack."
+      },
+      {
+        id: 35, type: "mcq", category: "Lesson 4: Arduino Fundamentals",
+        question: "How are internal conductive connections organized inside a solderless breadboard?",
+        options: [
+          "All holes are connected in one single grid",
+          "Power rails (+/-) connect horizontally; middle tie-points connect vertically in columns",
+          "Power rails connect vertically; middle tie-points connect horizontally",
+          "All holes are completely isolated"
+        ],
+        correct: 1,
+        explanation: "On a breadboard, outer power rails connect horizontally, while middle component tie-points connect vertically in columns."
+      },
+      {
+        id: 36, type: "mcq", category: "Lesson 4: Arduino Fundamentals",
+        question: "What is an Arduino Shield?",
+        options: [
+          "A plastic casing that covers the USB port",
+          "A glass cover protecting the ATmega chip",
+          "An expansion board that plugs into the top of Arduino to add capabilities",
+          "A software antivirus in the IDE"
+        ],
+        correct: 2,
+        explanation: "Arduino shields plug directly into the top of the Arduino board to add specific capabilities (Wi-Fi, GPS, Motor control, LCD)."
+      },
+      {
+        id: 37, type: "mcq", category: "Lesson 4: Arduino Programming",
+        question: "In an Arduino sketch, which function contains instructions that repeat over and over continuously?",
+        options: [
+          "void setup()",
+          "void loop()",
+          "void main()",
+          "void init()"
+        ],
+        correct: 1,
+        explanation: "void loop() contains instructions that get repeated over and over until the board is powered off."
+      },
+      {
+        id: 38, type: "mcq", category: "Lesson 4: Arduino Programming",
+        question: "What time unit is used by the Arduino `delay()` function?",
+        options: [
+          "Seconds",
+          "Microseconds",
+          "Milliseconds (1000 ms = 1 second)",
+          "Nanoseconds"
+        ],
+        correct: 2,
+        explanation: "Arduino measures time in milliseconds (1000 milliseconds = 1 second). `delay(200)` delays for 0.2 seconds."
+      },
+      {
+        id: 39, type: "mcq", category: "Lesson 4: Arduino Troubleshooting",
+        question: "When connecting a standard 5mm LED, how do you identify the Anode (+) leg?",
+        options: [
+          "The Anode is the SHORTER leg",
+          "The Anode is the LONGER leg",
+          "The Anode has a black stripe",
+          "Both legs are identical"
+        ],
+        correct: 1,
+        explanation: "LED polarity: LONG leg = Positive (Anode); SHORT leg = Negative (Cathode)."
+      },
+      {
+        id: 40, type: "mcq", category: "Lesson 4: Arduino Programming",
+        question: "What action does the Verify button (checkmark icon) perform in the Arduino IDE?",
+        options: [
+          "Erases the ATmega memory",
+          "Compiles code and checks for syntax errors without uploading",
+          "Opens the Serial Monitor terminal",
+          "Powers off the board safely"
+        ],
+        correct: 1,
+        explanation: "The Verify button compiles your sketch code and checks for spelling or syntax errors."
+      },
+
+      // --- SECTION II: IDENTIFICATION (Q41 - Q50) ---
+      {
+        id: 41, type: "ident", category: "Lesson 4: Hardware Identification",
+        question: "Identify the specific microcontroller chip model that acts as the main 'brains' of the Arduino Uno board.",
+        acceptedAnswers: ["atmega328p", "atmega328", "atmega 328p", "atmega microcontroller", "atmega"],
+        displayCorrect: "ATmega328P",
+        explanation: "The ATmega328P is the main microcontroller IC on the Arduino Uno board where code is stored."
+      },
+      {
+        id: 42, type: "ident", category: "Lesson 2: Standards Identification",
+        question: "Name the open-source IP-based initiative (now known as Matter) designed to unify Wi-Fi, BLE, Thread, and Zigbee for smart home interoperability.",
+        acceptedAnswers: ["chip", "connected home over ip", "matter"],
+        displayCorrect: "CHIP (Connected Home over IP) / Matter",
+        explanation: "Connected Home over IP (CHIP) aims to reduce smart home fragmentation and ensure plug-and-play interoperability."
+      },
+      {
+        id: 43, type: "ident", category: "Lesson 3: Wireless Identification",
+        question: "Name the radio technology that measures signal Time-of-Flight (ToF) to achieve centimeter-level precise micro-location.",
+        acceptedAnswers: ["uwb", "ultra-wideband", "ultrawideband", "ultra wideband"],
+        displayCorrect: "UWB (Ultra-Wideband)",
+        explanation: "UWB measures radio signal Time-of-Flight (ToF) to locate assets accurately with low power consumption."
+      },
+      {
+        id: 44, type: "ident", category: "Lesson 4: Code Identification",
+        question: "What compulsory Arduino function contains initialization code that runs ONLY ONCE when the board powers up or resets?",
+        acceptedAnswers: ["void setup()", "void setup", "setup()", "setup"],
+        displayCorrect: "void setup()",
+        explanation: "void setup() runs once at startup to configure pin modes (`pinMode`) and initialize settings."
+      },
+      {
+        id: 45, type: "ident", category: "Lesson 4: Hardware Identification",
+        question: "What is the general term for modular extension boards (e.g. Wi-Fi, GPS, Ethernet, Motor driver) that plug directly on top of an Arduino board?",
+        acceptedAnswers: ["shields", "shield", "arduino shield", "arduino shields"],
+        displayCorrect: "Shields (Arduino Shields)",
+        explanation: "Arduino shields plug directly into the pin headers on top of the Arduino to extend functionality."
+      },
+      {
+        id: 46, type: "ident", category: "Lesson 4: Hardware Identification",
+        question: "State the numerical integer range produced when an analog pin (A0–A5) reads a signal using the onboard ADC.",
+        acceptedAnswers: ["0 to 1023", "0-1023", "0 to 1023.", "0 - 1023"],
+        displayCorrect: "0 to 1023",
+        explanation: "The 10-bit Analog-to-Digital Converter maps input voltages between 0V and 5V into integer values from 0 to 1023."
+      },
+      {
+        id: 47, type: "ident", category: "Lesson 4: Pin Identification",
+        question: "Identify the pin abbreviation on the Arduino Uno used to set an external reference voltage for analog readings.",
+        acceptedAnswers: ["aref", "analog reference"],
+        displayCorrect: "AREF",
+        explanation: "AREF stands for Analog Reference and allows setting a custom external reference voltage for analog inputs."
+      },
+      {
+        id: 48, type: "ident", category: "Lesson 1: Concept Identification",
+        question: "List the 4 steps of the IoT process loop in correct sequence (Format: Step1, Step2, Step3, Step4).",
+        acceptedAnswers: [
+          "measure, monitor, decide, act",
+          "measure monitor decide act",
+          "measure -> monitor -> decide -> act",
+          "measure,monitor,decide,act"
+        ],
+        displayCorrect: "Measure, Monitor, Decide, Act",
+        explanation: "The value loop consists of Measure (sensors), Monitor (remote tracking), Decide (platform analytics), and Act (application commands)."
+      },
+      {
+        id: 49, type: "ident", category: "Lesson 4: Hardware Identification",
+        question: "What technical feature or technique is indicated by the tilde symbol (~) next to digital pins 3, 5, 6, 9, 10, and 11?",
+        acceptedAnswers: ["pwm", "pulse width modulation"],
+        displayCorrect: "PWM (Pulse Width Modulation)",
+        explanation: "Pins marked with ~ support Pulse Width Modulation (PWM) to simulate variable analog voltage output."
+      },
+      {
+        id: 50, type: "ident", category: "Lesson 4: Software Identification",
+        question: "What is the acronym/name of the official free open-source software application used to compose and upload sketches to Arduino boards?",
+        acceptedAnswers: ["arduino ide", "ide", "arduino ide software", "integrated development environment"],
+        displayCorrect: "Arduino IDE",
+        explanation: "Arduino IDE (Integrated Development Environment) is the official software used to write, compile, and upload code."
+      }
+    ];
+
+    // State Variables
+    let playerName = "";
+    let currentQuestionIndex = 0;
+    let userAnswers = new Array(questionsDatabase.length).fill(null);
+
+    // Initialize Lucide Icons
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+    });
+
+    // Screen Router
+    function goToScreen(screenName) {
+      document.getElementById('welcomeScreen').classList.add('hidden');
+      document.getElementById('quizScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.add('hidden');
+
+      if (screenName === 'welcome') {
+        document.getElementById('welcomeScreen').classList.remove('hidden');
+      } else if (screenName === 'quiz') {
+        document.getElementById('quizScreen').classList.remove('hidden');
+      } else if (screenName === 'result') {
+        document.getElementById('resultScreen').classList.remove('hidden');
+      }
+    }
+
+    // Start Quiz Event
+    function handleStartQuiz(e) {
+      e.preventDefault();
+      const input = document.getElementById('playerName');
+      playerName = input.value.trim() || 'Anonymous Maker';
+
+      currentQuestionIndex = 0;
+      userAnswers = new Array(questionsDatabase.length).fill(null);
+
+      goToScreen('quiz');
+      loadQuestion();
+    }
+
+    // Jump to specific question
+    function jumpToQuestion(index) {
+      if (index >= 0 && index < questionsDatabase.length) {
+        currentQuestionIndex = index;
+        loadQuestion();
+      }
+    }
+
+    // Load Question
+    function loadQuestion() {
+      const q = questionsDatabase[currentQuestionIndex];
+
+      // Update Section & Badges
+      const isMCQ = (q.type === 'mcq');
+      const sectionBadge = document.getElementById('sectionBadge');
+      if (isMCQ) {
+        sectionBadge.textContent = "Section I: Multiple Choice";
+        sectionBadge.className = "px-2.5 py-1 rounded-md bg-blue-500/10 text-blue-400 font-semibold text-xs border border-blue-500/20";
+      } else {
+        sectionBadge.textContent = "Section II: Identification";
+        sectionBadge.className = "px-2.5 py-1 rounded-md bg-purple-500/10 text-purple-400 font-semibold text-xs border border-purple-500/20";
+      }
+
+      document.getElementById('questionCounter').textContent = `Q ${currentQuestionIndex + 1} of ${questionsDatabase.length}`;
+      document.getElementById('categoryText').textContent = q.category;
+      document.getElementById('questionText').textContent = q.question;
+
+      // Progress bar percentage
+      const progressPercent = ((currentQuestionIndex + 1) / questionsDatabase.length) * 100;
+      document.getElementById('progressBar').style.width = `${progressPercent}%`;
+
+      // Previous button state
+      const prevBtn = document.getElementById('prevBtn');
+      prevBtn.disabled = (currentQuestionIndex === 0);
+      prevBtn.style.opacity = (currentQuestionIndex === 0) ? '0.5' : '1';
+
+      // Next / Submit Button Text
+      const nextBtnText = document.getElementById('nextBtnText');
+      if (currentQuestionIndex === questionsDatabase.length - 1) {
+        nextBtnText.textContent = "Finish Exam";
+      } else {
+        nextBtnText.textContent = "Next Question";
+      }
+
+      // Check if current question has already been answered
+      const existingAnswer = userAnswers[currentQuestionIndex];
+
+      if (isMCQ) {
+        document.getElementById('mcqContainer').classList.remove('hidden');
+        document.getElementById('identContainer').classList.add('hidden');
+        renderMCQOptions(q, existingAnswer);
+      } else {
+        document.getElementById('mcqContainer').classList.add('hidden');
+        document.getElementById('identContainer').classList.remove('hidden');
+        renderIdentificationInput(q, existingAnswer);
+      }
+
+      // Render Explanation Box if answered
+      if (existingAnswer !== null) {
+        showExplanationBox(existingAnswer.isCorrect, q.explanation, q.displayCorrect || q.options[q.correct]);
+        enableNextButton();
+      } else {
+        hideExplanationBox();
+        disableNextButton();
+      }
+
+      lucide.createIcons();
+    }
+
+    // Render MCQ Options
+    function renderMCQOptions(q, existingAnswer) {
+      const container = document.getElementById('mcqContainer');
+      container.innerHTML = '';
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => selectMCQOption(idx);
+
+        let styleClass = "w-full p-4 rounded-xl text-left border border-slate-700 bg-slate-900/60 hover:bg-slate-800 hover:border-slate-600 transition flex items-center justify-between group font-medium text-sm text-slate-200";
+        let iconHtml = `<div class="icon-placeholder w-5 h-5 rounded-full border border-slate-700 flex items-center justify-center"></div>`;
+
+        if (existingAnswer !== null) {
+          btn.onclick = null; // Lock clicking
+          if (idx === q.correct) {
+            styleClass = "w-full p-4 rounded-xl text-left border-2 border-emerald-500 bg-emerald-950/40 font-medium text-sm text-emerald-100 flex items-center justify-between";
+            iconHtml = `<i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400"></i>`;
+          } else if (idx === existingAnswer.selected && !existingAnswer.isCorrect) {
+            styleClass = "w-full p-4 rounded-xl text-left border-2 border-rose-500 bg-rose-950/40 font-medium text-sm text-rose-100 flex items-center justify-between";
+            iconHtml = `<i data-lucide="x-circle" class="w-5 h-5 text-rose-400"></i>`;
+          } else {
+            styleClass += " opacity-40";
+          }
+        }
+
+        btn.className = styleClass;
+        btn.innerHTML = `
+          <div class="flex items-center space-x-3">
+            <span class="w-7 h-7 rounded-lg bg-slate-800 text-slate-300 flex items-center justify-center font-bold text-xs border border-slate-700 group-hover:border-blue-400 group-hover:text-blue-400 transition">
+              ${String.fromCharCode(65 + idx)}
+            </span>
+            <span>${opt}</span>
+          </div>
+          ${iconHtml}
+        `;
+        container.appendChild(btn);
+      });
+    }
+
+    // Select MCQ Option
+    function selectMCQOption(selectedIndex) {
+      if (userAnswers[currentQuestionIndex] !== null) return;
+
+      const q = questionsDatabase[currentQuestionIndex];
+      const isCorrect = (selectedIndex === q.correct);
+
+      userAnswers[currentQuestionIndex] = {
+        type: 'mcq',
+        selected: selectedIndex,
+        isCorrect: isCorrect,
+        userText: q.options[selectedIndex]
+      };
+
+      renderMCQOptions(q, userAnswers[currentQuestionIndex]);
+      showExplanationBox(isCorrect, q.explanation, q.options[q.correct]);
+      enableNextButton();
+      lucide.createIcons();
+    }
+
+    // Render Identification Input
+    function renderIdentificationInput(q, existingAnswer) {
+      const input = document.getElementById('identInput');
+      const submitBtn = document.getElementById('identSubmitBtn');
+
+      if (existingAnswer !== null) {
+        input.value = existingAnswer.userText;
+        input.disabled = true;
+        input.className = `w-full px-4 py-3 bg-slate-900 border-2 ${existingAnswer.isCorrect ? 'border-emerald-500 text-emerald-200' : 'border-rose-500 text-rose-200'} rounded-xl text-sm font-medium`;
+        submitBtn.disabled = true;
+        submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+      } else {
+        input.value = '';
+        input.disabled = false;
+        input.className = "w-full px-4 py-3 bg-slate-900 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500 text-sm font-medium";
+        submitBtn.disabled = false;
+        submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+        setTimeout(() => input.focus(), 100);
+      }
+    }
+
+    // Submit Identification Answer
+    function submitIdentificationAnswer() {
+      if (userAnswers[currentQuestionIndex] !== null) return;
+
+      const input = document.getElementById('identInput');
+      const rawInput = input.value.trim();
+      if (!rawInput) return;
+
+      const q = questionsDatabase[currentQuestionIndex];
+      const cleanUserVal = rawInput.toLowerCase().replace(/[^a-z0-9]/g, '');
+      
+      // Fuzzy case-insensitive checking against accepted list
+      const isCorrect = q.acceptedAnswers.some(ans => {
+        const cleanAns = ans.toLowerCase().replace(/[^a-z0-9]/g, '');
+        return cleanUserVal === cleanAns || (cleanAns.length > 3 && cleanUserVal.includes(cleanAns));
+      });
+
+      userAnswers[currentQuestionIndex] = {
+        type: 'ident',
+        selected: null,
+        isCorrect: isCorrect,
+        userText: rawInput
+      };
+
+      renderIdentificationInput(q, userAnswers[currentQuestionIndex]);
+      showExplanationBox(isCorrect, q.explanation, q.displayCorrect);
+      enableNextButton();
+      lucide.createIcons();
+    }
+
+    // Helper UI functions
+    function showExplanationBox(isCorrect, text, correctAnswerDisplay) {
+      const expBox = document.getElementById('explanationBox');
+      const expTitle = document.getElementById('explanationTitle');
+      const expText = document.getElementById('explanationText');
+      const expIcon = document.getElementById('explanationIcon');
+
+      expBox.classList.remove('hidden');
+
+      if (isCorrect) {
+        expBox.className = "p-4 rounded-xl border border-emerald-500/30 bg-emerald-950/30 text-emerald-200 text-sm leading-relaxed mb-6";
+        expTitle.textContent = "Correct Answer!";
+        expIcon.className = "w-5 h-5 shrink-0 mt-0.5 text-emerald-400";
+        expText.textContent = text;
+      } else {
+        expBox.className = "p-4 rounded-xl border border-rose-500/30 bg-rose-950/30 text-rose-200 text-sm leading-relaxed mb-6";
+        expTitle.textContent = `Incorrect (Correct Answer: ${correctAnswerDisplay})`;
+        expIcon.className = "w-5 h-5 shrink-0 mt-0.5 text-rose-400";
+        expText.textContent = text;
+      }
+    }
+
+    function hideExplanationBox() {
+      document.getElementById('explanationBox').classList.add('hidden');
+    }
+
+    function enableNextButton() {
+      const nextBtn = document.getElementById('nextBtn');
+      nextBtn.disabled = false;
+      nextBtn.className = "px-6 py-2.5 rounded-xl font-bold text-sm text-white bg-blue-600 hover:bg-blue-500 shadow-lg shadow-blue-500/20 cursor-pointer transition flex items-center space-x-2";
+    }
+
+    function disableNextButton() {
+      const nextBtn = document.getElementById('nextBtn');
+      nextBtn.disabled = true;
+      nextBtn.className = "px-6 py-2.5 rounded-xl font-bold text-sm text-slate-400 bg-slate-800 opacity-50 cursor-not-allowed transition flex items-center space-x-2";
+    }
+
+    function handlePrevQuestion() {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        loadQuestion();
+      }
+    }
+
+    function handleNextQuestion() {
+      if (currentQuestionIndex < questionsDatabase.length - 1) {
+        currentQuestionIndex++;
+        loadQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    // Finish Quiz & Show Results
+    function finishQuiz() {
+      let totalCorrect = 0;
+      let mcqCorrect = 0;
+      let identCorrect = 0;
+
+      userAnswers.forEach((ans, idx) => {
+        if (ans && ans.isCorrect) {
+          totalCorrect++;
+          if (idx < 40) mcqCorrect++;
+          else identCorrect++;
+        }
+      });
+
+      const percentage = Math.round((totalCorrect / questionsDatabase.length) * 100);
+
+      document.getElementById('finalScoreText').textContent = `${totalCorrect} / 50`;
+      document.getElementById('finalPercentage').textContent = `${percentage}%`;
+      document.getElementById('mcqScoreText').textContent = `${mcqCorrect} / 40`;
+      document.getElementById('identScoreText').textContent = `${identCorrect} / 10`;
+
+      const titleElem = document.getElementById('resultTitle');
+      if (percentage >= 90) titleElem.textContent = "Outstanding Performance!";
+      else if (percentage >= 75) titleElem.textContent = "Passed - Great Job!";
+      else if (percentage >= 50) titleElem.textContent = "Satisfactory Effort!";
+      else titleElem.textContent = "Needs Further Study";
+
+      goToScreen('result');
+
+      if (percentage >= 75 && typeof confetti === 'function') {
+        confetti({
+          particleCount: 100,
+          spread: 80,
+          origin: { y: 0.6 }
+        });
+      }
+
+      if (window.saveScoreToCloud) {
+        window.saveScoreToCloud(playerName, totalCorrect, questionsDatabase.length);
+      }
+    }
+
+    function restartQuiz() {
+      goToScreen('welcome');
+    }
+
+    // Modal Handlers
+    function openReviewModal() {
+      const reviewList = document.getElementById('reviewList');
+      reviewList.innerHTML = questionsDatabase.map((q, idx) => {
+        const ans = userAnswers[idx];
+        const isCorrect = ans ? ans.isCorrect : false;
+        const userText = ans ? ans.userText : 'No Answer';
+        const correctText = q.type === 'mcq' ? q.options[q.correct] : q.displayCorrect;
+
+        return `
+          <div class="p-4 rounded-xl border ${isCorrect ? 'border-emerald-500/30 bg-emerald-950/10' : 'border-rose-500/30 bg-rose-950/10'}">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold ${isCorrect ? 'text-emerald-400' : 'text-rose-400'} uppercase">
+                Q${idx + 1} • ${q.category} (${isCorrect ? 'Correct' : 'Incorrect'})
+              </span>
+            </div>
+            <h4 class="font-bold text-white text-sm mb-2">${q.question}</h4>
+            
+            <div class="text-xs space-y-1 mb-3">
+              <div class="${isCorrect ? 'text-emerald-400' : 'text-rose-400'}">
+                <span class="font-bold text-slate-400">Your Answer:</span> ${userText}
+              </div>
+              ${!isCorrect ? `
+                <div class="text-emerald-400 font-semibold">
+                  <span class="font-bold text-slate-400">Correct Answer:</span> ${correctText}
+                </div>
+              ` : ''}
+            </div>
+
+            <div class="p-2.5 rounded-lg bg-slate-900/80 text-xs text-slate-300 border border-slate-800">
+              <span class="font-bold text-slate-200">Explanation:</span> ${q.explanation}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('reviewModal').classList.remove('hidden');
+    }
+
+    function closeReviewModal() {
+      document.getElementById('reviewModal').classList.add('hidden');
+    }
+
+    function openLeaderboardModal() {
+      document.getElementById('leaderboardModal').classList.remove('hidden');
+    }
+
+    function closeLeaderboardModal() {
+      document.getElementById('leaderboardModal').classList.add('hidden');
+    }
+  </script>
+</body>
+</html>
